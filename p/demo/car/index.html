@@ -1,13 +1,22 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>تجديد رخصة سيارة — مكتب النور للتخليص</title>
-<meta name="description" content="الرسوم على حسب السعة اللترية للموتور. الأوراق المطلوبة والخطوات والرسوم، مع مصدر كل رقم. مكتب النور للتخليص، سموحة، الإسكندرية.">
+<title>تجديد رخصة سيارة — الأوراق والخطوات والرسوم | مكتب النور للتخليص</title>
+<meta name="description" content="الرسوم على حسب السعة اللترية للموتور. الأوراق المطلوبة (٣) والخطوات والرسوم الحكومية مع مصدرها، وأجر المكتب. مكتب النور للتخليص، سموحة، الإسكندرية.">
 <meta name="theme-color" content="#0B1B3A">
-<meta property="og:title" content="تجديد رخصة سيارة — مكتب النور للتخليص">
-<meta property="og:description" content="الرسوم على حسب السعة اللترية للموتور. الأوراق المطلوبة والخطوات والرسوم، مع مصدر كل رقم. مكتب النور للتخليص، سموحة، الإسكندرية.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aliweekaa.github.io/khallesha/p/demo/car/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="خلّصها لك">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تجديد رخصة سيارة — الأوراق والخطوات والرسوم | مكتب النور للتخليص">
+<meta property="og:description" content="الرسوم على حسب السعة اللترية للموتور. الأوراق المطلوبة (٣) والخطوات والرسوم الحكومية مع مصدرها، وأجر المكتب. مكتب النور للتخليص، سموحة، الإسكندرية.">
+<meta property="og:url" content="https://aliweekaa.github.io/khallesha/p/demo/car/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تجديد رخصة سيارة — الأوراق والخطوات والرسوم | مكتب النور للتخليص">
+<meta name="twitter:description" content="الرسوم على حسب السعة اللترية للموتور. الأوراق المطلوبة (٣) والخطوات والرسوم الحكومية مع مصدرها، وأجر المكتب. مكتب النور للتخليص، سموحة، الإسكندرية.">
 <style>
+
 :root{--navy:#0B1B3A;--navy2:#17325F;--navy3:#1B3B6E;--gold:#C8A24A;--gold2:#B08C33;--paper:#F6F4EE;--ink:#14213D;--mut:#5B6478;--line:#E4DCC9;--soft:#F3EFE3;--ok:#1E6B4B;--warn-bg:#FFF7E3;--warn-line:#E9D28C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;-webkit-text-size-adjust:100%}
@@ -120,27 +129,138 @@ img,svg{max-width:100%}
 .trial b{display:block;font-size:.82rem;margin-bottom:2px}
 .trial span{display:block;font-size:.76rem;line-height:1.7}
 @media(min-width:760px){html{font-size:18px}.procs{display:grid;grid-template-columns:1fr 1fr}.cta-row{flex-direction:row}.cta-row .btn{flex:1}}
+/* ---- بحث وتصفية ---- */
+.srch{position:relative;margin:14px 0 0}
+.srch input{width:100%;font:inherit;font-size:.95rem;padding:13px 44px 13px 42px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(11,27,58,.05)}
+.srch input:focus{outline:2px solid rgba(200,162,74,.5);outline-offset:1px}
+.srch .ic{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none;display:grid}
+.srch .clr{position:absolute;inset-inline-start:9px;top:50%;transform:translateY(-50%);border:0;background:var(--soft);color:#4A5468;width:26px;height:26px;border-radius:50%;font:inherit;font-size:1rem;line-height:1;cursor:pointer;display:none;padding:0}
+.srch.has .clr{display:block}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 16px 2px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-b{flex:none;background:#fff;border:1px solid var(--line);color:#3D4759;border-radius:999px;padding:7px 13px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip-b.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.hits{font-size:.78rem;color:var(--mut);margin:10px 0 0;min-height:1.2em}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center;font-size:.86rem;line-height:1.85;color:#3D4759;margin-top:10px}
+.empty b{display:block;color:var(--navy);margin-bottom:4px;font-size:.95rem}
+.empty .btn{margin-top:12px}
+/* ---- شبكة أدوات ---- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.tool{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 11px;text-decoration:none;color:var(--navy);font-weight:700;font-size:.81rem;line-height:1.4;box-shadow:0 2px 10px rgba(11,27,58,.04)}
+.tool svg{color:var(--gold2);flex:none}
+/* ---- حاسبة ---- */
+.field{margin:0 0 14px}
+.field .lab{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.field .hint{display:block;font-size:.73rem;color:var(--mut);margin-top:5px;line-height:1.6}
+select,input[type=number]{width:100%;font:inherit;font-size:.92rem;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+select:focus,input[type=number]:focus{outline:2px solid rgba(200,162,74,.5);outline-offset:1px}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg label{position:relative;flex:1 1 auto;min-width:calc(50% - 4px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:.82rem;cursor:pointer;display:flex;flex-direction:column;gap:2px;line-height:1.45;transition:border-color .15s,background .15s}
+.seg label.on{border-color:var(--gold);background:#FFFDF4;box-shadow:inset 0 0 0 1px var(--gold)}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg b{font-weight:700;color:var(--navy);font-size:.84rem}
+.seg span{color:var(--mut);font-size:.73rem}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;width:fit-content}
+.step button{border:0;background:#fff;color:var(--navy);width:46px;height:44px;font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1}
+.step button:active{background:var(--soft)}
+.step input{width:58px;border:0;border-inline:1px solid var(--line);border-radius:0;text-align:center;font-weight:700;padding:11px 0}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.brk .fee:last-of-type{border-bottom:0}
+.brk .tot{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(140deg,#0B1B3A,#17325F);border-radius:14px;padding:14px 16px;margin-top:10px;gap:10px}
+.brk .tot span{font-size:.8rem;color:#D5DCEA;line-height:1.5}
+.brk .tot b{color:var(--gold);font-size:1.3rem;white-space:nowrap;line-height:1.3}
+.brk .tot b small{display:block;font-size:.66rem;color:#C3CCDF;font-weight:600;margin-top:2px}
+.brk .fee.ghost .val{color:var(--mut);font-weight:600;font-size:.86rem}
+.more{font-size:.79rem;color:#3D4759;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.85;margin-top:12px}
+.more b{color:var(--navy)}
+/* ---- جدول ---- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.tbl{border-collapse:collapse;width:100%;font-size:.78rem;min-width:0}
+table.tbl th,table.tbl td{padding:9px 7px;text-align:start;border-bottom:1px solid #F0ECDF;vertical-align:middle}
+table.tbl thead th{background:var(--soft);color:var(--navy);font-size:.71rem;font-weight:700;line-height:1.35;white-space:normal}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl td.n{white-space:nowrap;font-weight:700;color:var(--navy)}
+table.tbl td.g{color:var(--mut);white-space:nowrap;font-size:.79rem}
+table.tbl td.pn{font-weight:700;color:var(--navy);line-height:1.45}
+table.tbl td.pn a{text-decoration:none}
+table.tbl td.pn small{display:block;color:var(--mut);font-weight:400;font-size:.72rem;margin-top:2px}
+/* ---- مدة لكل إجراء ---- */
+.dur{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid #F0ECDF}
+.dur:last-child{border-bottom:0;padding-bottom:0}
+.dur b{font-size:.86rem;color:var(--navy);font-weight:700;line-height:1.5}
+.dur span{font-size:.79rem;color:var(--mut);line-height:1.7}
+/* ---- أسئلة ---- */
+details.q{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 9px;box-shadow:0 2px 10px rgba(11,27,58,.04)}
+details.q summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:.9rem;color:var(--navy);list-style:none;display:flex;gap:10px;align-items:flex-start;line-height:1.65}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";margin-inline-start:auto;color:var(--gold2);font-size:1.2rem;line-height:1;flex:none;font-weight:400}
+details.q[open] summary::after{content:"–"}
+details.q .a{padding:0 16px 14px;font-size:.86rem;line-height:1.9;color:#3D4759}
+details.q .a a{color:#0B4FA8;text-decoration:underline}
+/* ---- متابعة طلب ---- */
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.tl li{position:relative;padding-inline-start:34px;padding-bottom:18px}
+.tl li::before{content:"";position:absolute;inset-inline-start:6px;top:6px;width:11px;height:11px;border-radius:50%;background:#D8D2C2;box-shadow:0 0 0 2px #EFEADC}
+.tl li::after{content:"";position:absolute;inset-inline-start:11px;top:21px;bottom:0;width:2px;background:#EFEADC}
+.tl li:last-child{padding-bottom:0}
+.tl li:last-child::after{display:none}
+.tl li.done::before{background:var(--ok);box-shadow:0 0 0 2px #D6E8DC}
+.tl li.now::before{background:var(--gold);box-shadow:0 0 0 2px #F3E4BE}
+.tl b{display:block;font-size:.88rem;color:var(--navy);line-height:1.5}
+.tl small{display:block;font-size:.76rem;color:var(--mut);line-height:1.65;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#FBF3DE;border:1px solid #E7D6A8;color:#6B5210;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700;line-height:1.6}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.84em;direction:ltr;display:inline-block}
+/* ---- متنوع ---- */
+.row-2{display:flex;gap:8px;flex-wrap:wrap}
+.row-2 .btn{flex:1 1 140px}
+.hr{height:1px;background:var(--line);margin:20px 0;border:0}
+.pitch .hero h1{font-size:1.5rem}
+.en{direction:ltr;text-align:left}
+.en .hero h1{line-height:1.3}
+.en .brand-t,.en .brand-s{direction:ltr}
+.en .fee .lbl,.en .steps li{text-align:left}
+.print-h{display:none}
+@media(min-width:760px){.tools{grid-template-columns:repeat(4,1fr)}}
+@media print{
+  html{font-size:11.5pt}
+  body{background:#fff;color:#000}
+  .top,.sticky,.cta-card,.trial,.chips,.srch,.tools,.no-print,.pitch-only{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .print-h{display:block;font-size:1.1rem;font-weight:700;margin:0 0 10px}
+  .card,.p-hero,.tw{border:1px solid #999;box-shadow:none;break-inside:avoid;background:#fff}
+  .hero{background:#fff!important;color:#000;box-shadow:none;border:1px solid #999}
+  .hero h1,.hero p,.hero-kicker{color:#000!important}
+  .glance div,.total,.brk .tot{background:#fff!important;color:#000;border:1px solid #999}
+  .glance b,.glance small,.total b,.total span,.brk .tot b,.brk .tot span{color:#000!important}
+  table.tbl{min-width:0;font-size:10pt}
+  details.q{break-inside:avoid;border:0;border-bottom:1px solid #ccc;box-shadow:none;border-radius:0}
+  details.q .a{display:block!important;padding-inline:0}
+  a{text-decoration:none;color:#000}
+  .foot{border-top:1px solid #999}
+}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"تجديد رخصة سيارة","serviceType":"تجديد رخصة سيارة","description":"الرسوم على حسب السعة اللترية للموتور.","url":"https://aliweekaa.github.io/khallesha/p/demo/car/","provider":{"@type":"ProfessionalService","name":"مكتب النور للتخليص","telephone":"+201023329497"},"areaServed":{"@type":"Country","name":"EG"},"offers":[{"@type":"Offer","name":"حتى ١٠٣٠ سي سي","price":600,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://aliweekaa.github.io/khallesha/p/demo/car/"},{"@type":"Offer","name":"من ١٠٣٠ إلى ١٣٣٠ سي سي","price":1000,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://aliweekaa.github.io/khallesha/p/demo/car/"},{"@type":"Offer","name":"من ١٣٣٠ إلى ١٦٣٠ سي سي","price":1450,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://aliweekaa.github.io/khallesha/p/demo/car/"},{"@type":"Offer","name":"من ١٦٣٠ إلى ٢٠٣٠ سي سي","price":2750,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://aliweekaa.github.io/khallesha/p/demo/car/"},{"@type":"Offer","name":"أكثر من ٢٠٣٠ سي سي","price":3750,"priceCurrency":"EGP","availability":"https://schema.org/InStock","url":"https://aliweekaa.github.io/khallesha/p/demo/car/"}]}</script>
 </head><body>
-<header class="top">
+<header class="top no-print">
   <div class="top-in">
-    <a class="brand" href="./">
+    <a class="brand" href="../">
       <span class="seal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.8 12.5h5.4M9.8 16h3.4"/></svg></span>
       <span><span class="brand-t">مكتب النور للتخليص</span><span class="brand-s">دليل الإجراءات والرسوم</span></span>
     </a>
-    <a class="pill" href="../">كل الإجراءات</a>
+    <a class="pill" href="../#list">كل الإجراءات</a>
   </div>
 </header>
 <main class="wrap">
-  <div class="trial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="8.1" r=".95" fill="currentColor" stroke="none"/></svg>
+  <div class="trial no-print"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="8.1" r=".95" fill="currentColor" stroke="none"/></svg>
   <div><b>نموذج تجريبي لمكتب افتراضي</b><span>المكتب والاسم والعنوان والأسعار هنا للتوضيح، والرسايل اللي بتوصل من الأزرار بتروح لصاحب النموذج، مش لمكتب حقيقي.</span></div>
 </div>
-  <a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg> كل الإجراءات</a>
+  <a class="back no-print" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg> كل الإجراءات</a>
+  <div class="print-h">مكتب النور للتخليص — تجديد رخصة سيارة · أوراق ورسوم · اتراجعت في ٦ ديسمبر ٢٠٢٦</div>
 
   <section class="p-hero">
     <div class="p-hero-top">
       <span class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16v-3.2l1.8-4.4A2 2 0 0 1 8.2 7h7.6a2 2 0 0 1 1.9 1.4l1.8 4.4V16"/><path d="M4.5 13h15"/><circle cx="8.2" cy="16.6" r="1.5"/><circle cx="15.8" cy="16.6" r="1.5"/></svg></span>
-      <span class="tag">إجراء ٣ من ٨</span>
+      <span class="tag">إجراء ٣ من ٨ · إجراءات</span>
     </div>
     <h1>تجديد رخصة سيارة</h1>
     <p>الرسوم على حسب السعة اللترية للموتور.</p>
@@ -155,11 +275,15 @@ img,svg{max-width:100%}
   <div class="card">
     <div class="progress"><i id="bar"></i></div>
     <div class="chk">
-<label><input type="checkbox" id="d0"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">أصل بطاقة الرقم القومي</span></label>
-<label><input type="checkbox" id="d1"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">الرخصة القديمة</span></label>
-<label><input type="checkbox" id="d2"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">شهادة براءة ذمة من المخالفات (شهادة المخالفات)</span></label>
+<label><input type="checkbox" id="d0" data-t="أصل بطاقة الرقم القومي"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">أصل بطاقة الرقم القومي</span></label>
+<label><input type="checkbox" id="d1" data-t="الرخصة القديمة"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">الرخصة القديمة</span></label>
+<label><input type="checkbox" id="d2" data-t="شهادة براءة ذمة من المخالفات (شهادة المخالفات)"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3L18.7 7.6"/></svg></span><span class="txt">شهادة براءة ذمة من المخالفات (شهادة المخالفات)</span></label>
     </div>
     <p class="src" style="margin-top:10px;margin-bottom:0" id="chkmsg">علّم على كل ورقة جهزتها. الاختيارات بتتحفظ على جهازك بس.</p>
+    <div class="row-2 no-print" style="margin-top:12px">
+      <a class="btn btn-gold" id="wamiss" href="https://wa.me/201023329497?text=%D8%B7%D9%84%D8%A8%20%D8%AC%D8%AF%D9%8A%D8%AF%20(%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%84%D9%84%D8%AA%D8%AE%D9%84%D9%8A%D8%B5%20-%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A)%0A%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.9 7.4L3.6 20.4l1.2-3.8A8.4 8.4 0 1 1 20.4 11.8z"/><path d="M9.3 8.8c.1-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.9 1.7.2.1.3.1.5-.1l.5-.5c.2-.2.3-.1.4-.1l1.4.6c.2.1.2.2.2.4 0 .5-.2 1-.5 1.3-.4.3-.9.4-1.5.3-1.4-.2-2.9-1-4-2.1-.9-.9-1.6-2-1.7-3.1-.1-.5 0-1 .3-1.3z"/></svg> ابعت الناقص على واتساب</a>
+      <button class="btn btn-soft" id="chkreset" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg> صفّر الاختيارات</button>
+    </div>
   </div>
 
   <h2 class="h2">الخطوات <span class="rule"></span></h2>
@@ -175,27 +299,27 @@ img,svg{max-width:100%}
   <h2 class="h2">التكلفة <span class="rule"></span> <small>رسم الحكومة + أجر المكتب</small></h2>
   <div class="card">
 <div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>حتى ١٠٣٠ سي سي</small></span>
+      <span class="lbl">الرسوم الحكومية — حتى ١٠٣٠ سي سي</span>
       <span class="val">350 جنيه</span>
     </div>
 <div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>من ١٠٣٠ إلى ١٣٣٠ سي سي</small></span>
+      <span class="lbl">الرسوم الحكومية — من ١٠٣٠ إلى ١٣٣٠ سي سي</span>
       <span class="val">750 جنيه</span>
     </div>
 <div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>من ١٣٣٠ إلى ١٦٣٠ سي سي</small></span>
+      <span class="lbl">الرسوم الحكومية — من ١٣٣٠ إلى ١٦٣٠ سي سي</span>
       <span class="val">1,200 جنيه</span>
     </div>
 <div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>من ١٦٣٠ إلى ٢٠٣٠ سي سي</small></span>
+      <span class="lbl">الرسوم الحكومية — من ١٦٣٠ إلى ٢٠٣٠ سي سي</span>
       <span class="val">2,500 جنيه</span>
     </div>
 <div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>سنويًا</small></span>
+      <span class="lbl">الرسوم الحكومية — أكثر من ٢٠٣٠ سي سي<small>سنويًا</small></span>
       <span class="val">3,500 جنيه</span>
     </div>
     <div class="fee">
-      <span class="lbl">أجر مكتب النور للتخليص<small>سعر توضيحي للنموذج</small></span>
+      <span class="lbl">أجر مكتب النور للتخليص<small>سعر توضيحي للنموذج، مرة واحدة على الإجراء</small></span>
       <span class="val">250 جنيه</span>
     </div>
 <div class="fee">
@@ -207,11 +331,15 @@ img,svg{max-width:100%}
       <span class="val">حوالي ٢٠٠ جنيه</span>
     </div>
 <div class="fee">
-      <span class="lbl">رسوم تنمية موارد الدولة</span>
+      <span class="lbl">رسوم تنمية موارد الدولة<small>بيتحدد حسب الحالة، المكتب بيأكده</small></span>
       <span class="val">بتتحسب مع الرسوم</span>
     </div>
-    <div class="total"><span>الإجمالي التقريبي</span><b>600 جنيه</b></div>
+    <div class="total"><span>الإجمالي التقريبي (أقل فئة)</span><b>600 جنيه</b></div>
+    <div class="more"><b>يعني إيه الرقم ده؟</b> الإجمالي = رسم الحكومة للفئة اللي تختارها + أجر المكتب. الرقم اللي فوق أقل فئة، والفئات الأعلى بترتفع بفرق الرسم الحكومي. مش داخل فيه: تصوير، مواصلات، وأي رسوم إضافية مكتوبة فوق.</div>
+    <a class="btn btn-gold no-print" style="margin-top:12px" href="../calc/?p=car"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13v15l-3.2-2-3.3 2-3.3-2-3.2 2z"/><path d="M9 9h6M9 12.8h6"/></svg> احسبها بالظبط في الحاسبة</a>
   </div>
+
+  
 
   
 
@@ -220,47 +348,67 @@ img,svg{max-width:100%}
     <p>المكتب يجهزلك الأوراق ويقدم الطلب ويستلم ورقك بدل ما تروح بنفسك. ابعت طلبك على واتساب، وهيرد عليك برقم طلب تتابع بيه.</p>
     <div class="cta-row">
       <a class="btn btn-gold" href="https://wa.me/201023329497?text=%D8%B7%D9%84%D8%A8%20%D8%AC%D8%AF%D9%8A%D8%AF%20(%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%84%D9%84%D8%AA%D8%AE%D9%84%D9%8A%D8%B5%20-%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A)%0A%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.9 7.4L3.6 20.4l1.2-3.8A8.4 8.4 0 1 1 20.4 11.8z"/><path d="M9.3 8.8c.1-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.9 1.7.2.1.3.1.5-.1l.5-.5c.2-.2.3-.1.4-.1l1.4.6c.2.1.2.2.2.4 0 .5-.2 1-.5 1.3-.4.3-.9.4-1.5.3-1.4-.2-2.9-1-4-2.1-.9-.9-1.6-2-1.7-3.1-.1-.5 0-1 .3-1.3z"/></svg> خلّصها لك</a>
-      <a class="btn btn-ghost" href="https://wa.me/201023329497?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D8%B9%D9%86+%D8%AD%D8%A7%D9%84%D8%A9+%D8%B7%D9%84%D8%A8+%28%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B1+-+%D9%86%D9%85%D9%88%D8%B0%D8%AC+%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%29%0A%D8%B1%D9%82%D9%85+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%3A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="8.1" r=".95" fill="currentColor" stroke="none"/></svg> اسأل عن حالة طلبك</a>
+      <a class="btn btn-ghost" href="../track/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3 1.9"/></svg> تابع حالة طلبك</a>
     </div>
   </section>
 
   <div class="card" style="margin-top:14px">
-    <p class="src" style="margin:0">المصدر: <a href="https://www.dostor.org/5238914" target="_blank" rel="noreferrer">الدستور، ٢٨ سبتمبر ٢٠٢٥</a>. اتراجعت في ٦ ديسمبر ٢٠٢٦. الرسوم الرسمية ممكن تتغير، وكلمة الجهة الحكومية هي النهائية.</p>
+    <p class="src" style="margin:0">المصدر: <a href="https://www.dostor.org/5238914" target="_blank" rel="noreferrer noopener">الدستور، ٢٨ سبتمبر ٢٠٢٥</a>. اتراجعت في ٦ ديسمبر ٢٠٢٦. الرسوم الرسمية ممكن تتغير، وكلمة الجهة الحكومية هي النهائية.</p>
+    <div class="row-2 no-print" style="margin-top:12px">
+      <button class="btn btn-soft" type="button" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.8 12.5h5.4M9.8 16h3.4"/></svg> اطبع الورقة دي</button>
+    </div>
   </div>
 
+  <div class="row-2 no-print" style="margin-top:14px">
+    <a class="btn btn-soft" href="../fish/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg> صحيفة حالة جنائية (فيش وتشبيه)</a>
+    <a class="btn btn-soft" href="../driving/">تجديد رخصة قيادة <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg></a>
+  </div>
   <footer class="foot">
   <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.8s6.1-5.3 6.1-10.1a6.1 6.1 0 1 0-12.2 0c0 4.8 6.1 10.1 6.1 10.1z"/><circle cx="12" cy="10.6" r="2.2"/></svg><span>سموحة، الإسكندرية</span></div>
   <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3 1.9"/></svg><span>يوميًا من ١٠ صباحًا حتى ١٠ مساءً</span></div>
   <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.9 7.4L3.6 20.4l1.2-3.8A8.4 8.4 0 1 1 20.4 11.8z"/><path d="M9.3 8.8c.1-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.9 1.7.2.1.3.1.5-.1l.5-.5c.2-.2.3-.1.4-.1l1.4.6c.2.1.2.2.2.4 0 .5-.2 1-.5 1.3-.4.3-.9.4-1.5.3-1.4-.2-2.9-1-4-2.1-.9-.9-1.6-2-1.7-3.1-.1-.5 0-1 .3-1.3z"/></svg><span>الطلب على واتساب المكتب، ومفيش تطبيق ينزل.</span></div>
   <div class="disc"><b>الصفحة دي مش جهة حكومية.</b> الأرقام الرسمية هنا اتراجعت في ٦ ديسمبر ٢٠٢٦، وكل رقم جنبه مصدره، والرسوم ممكن تتغير وكلمة الجهة الرسمية هي النهائية. أجر المكتب هنا توضيحي للنموذج، وبيتحط أجر المكتب الحقيقي قبل النشر. مفيش طلب ولا دفع بيتم جوه الصفحة: الطلب والدفع بيتفق عليهم مع مكتب النور للتخليص على واتساب.</div>
   <div class="row" style="margin-top:14px;font-size:.78rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="8.1" r=".95" fill="currentColor" stroke="none"/></svg>
-    <span>عندك مكتب تخليص؟ <a href="../../../lil-makatib/">اعرف إزاي يبقى عندك موقع زي ده</a>.</span></div>
+    <span>عندك مكتب تخليص؟ <a href="../../../lil-makatib/">اعرف إزاي يبقى عندك موقع زي ده</a></span></div>
+  <div class="row" style="font-size:.78rem"><span style="display:inline-block;direction:ltr;text-align:left"><a href="../../../en/" hreflang="en" lang="en">For offices — English</a></span></div>
 </footer>
 </main>
 
-<div class="sticky">
+<div class="sticky no-print">
   <div class="sticky-in">
-    <span class="p"><small>الإجمالي التقريبي</small><b>600 جنيه</b></span>
+    <span class="p"><small>الإجمالي من</small><b>600 جنيه</b></span>
     <a class="btn btn-gold" href="https://wa.me/201023329497?text=%D8%B7%D9%84%D8%A8%20%D8%AC%D8%AF%D9%8A%D8%AF%20(%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%84%D9%84%D8%AA%D8%AE%D9%84%D9%8A%D8%B5%20-%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A)%0A%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.9 7.4L3.6 20.4l1.2-3.8A8.4 8.4 0 1 1 20.4 11.8z"/><path d="M9.3 8.8c.1-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.9 1.7.2.1.3.1.5-.1l.5-.5c.2-.2.3-.1.4-.1l1.4.6c.2.1.2.2.2.4 0 .5-.2 1-.5 1.3-.4.3-.9.4-1.5.3-1.4-.2-2.9-1-4-2.1-.9-.9-1.6-2-1.7-3.1-.1-.5 0-1 .3-1.3z"/></svg> خلّصها لك</a>
   </div>
 </div>
 
 <script>
 (function(){
-  var key='kh.docs.car.v1', bar=document.getElementById('bar'), msg=document.getElementById('chkmsg');
-  var boxes=[].slice.call(document.querySelectorAll('.chk input'));
-  var saved={};
+  var key='kh.docs.car.v2', bar=document.getElementById('bar'), msg=document.getElementById('chkmsg'),
+      btn=document.getElementById('wamiss'), reset=document.getElementById('chkreset'),
+      HEAD="طلب جديد (مكتب النور للتخليص - نموذج تجريبي)\nالخدمة: تجديد رخصة سيارة\n", BASE="https://wa.me/201023329497?text=",
+      boxes=[].slice.call(document.querySelectorAll('.chk input')), saved={};
   try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
+  function an(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function miss(){return boxes.filter(function(b){return !b.checked;}).map(function(b){return b.getAttribute('data-t');});}
   function paint(){
-    var n=0;
-    boxes.forEach(function(b){var on=b.checked;b.parentElement.classList.toggle('on',on);if(on)n++;});
-    if(bar)bar.style.width=(boxes.length?Math.round(n/boxes.length*100):0)+'%';
-    if(msg)msg.textContent=(n?('جاهز '+n+' من '+boxes.length+'. '):'علّم على كل ورقة جهزتها. ')+'الاختيارات بتتحفظ على جهازك بس.';
+    var n=0; boxes.forEach(function(b){var on=b.checked; b.parentElement.classList.toggle('on',on); if(on)n++;});
+    if(bar) bar.style.width=(boxes.length?Math.round(n/boxes.length*100):0)+'%';
+    var m=miss();
+    if(msg) msg.textContent = (n===0&&m.length===boxes.length)
+      ? ('لسه مبدئتش. علّم على اللي جهزته، ودي بتتحفظ على جهازك بس.')
+      : (m.length ? ('جاهز '+an(n)+' من '+an(boxes.length)+'، ناقصك '+an(m.length)+'.') : ('كل الأوراق جاهزة ('+an(boxes.length)+' من '+an(boxes.length)+').'));
+    if(btn){
+      var txt = HEAD + (m.length ? ('ناقصني: '+m.join(' · ')+'\n') : 'كل الأوراق جاهزة.\n') + 'الاسم:\nالتليفون:';
+      btn.href = BASE + encodeURIComponent(txt);
+    }
     try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
   }
   boxes.forEach(function(b){
-    if(saved[b.id])b.checked=true;
+    if(saved[b.id]) b.checked=true;
     b.addEventListener('change',function(){saved[b.id]=b.checked;paint();});
+  });
+  if(reset) reset.addEventListener('click',function(){
+    saved={}; boxes.forEach(function(b){b.checked=false;}); paint();
   });
   paint();
 })();

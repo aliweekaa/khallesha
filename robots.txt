@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aliweekaa.github.io/khallesha/sitemap.xml
