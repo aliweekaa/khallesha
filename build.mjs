@@ -222,282 +222,31 @@ ${body}
 const wa = (office, service) => {
   const head = `طلب جديد (${office.name}${office.demo ? ' - نموذج تجريبي' : ''})`;
   const text = `${head}\nالخدمة: ${service}\nالاسم:\nالتليفون:`;
-  return `https://wa.me/${office.phone}?text=${encodeURIComponent(text)}`;
-};
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderOffice, renderProc } from './_pages-guide.mjs';
+import { renderCalculator, renderPrices, renderFaq, renderTrack, render404 } from './_pages-tools.mjs';
+import { renderPitch, renderPitchEn } from './_pages-pitch.mjs';
 
-const topBar = (office, pillHref, pillLabel) => `<header class="top">
-  <div class="top-in">
-    <a class="brand" href="${pillHref === './' ? '.' : './'}">
-      <span class="seal">${icon('doc', 20)}</span>
-      <span><span class="brand-t">${esc(office.name)}</span><span class="brand-s">دليل الإجراءات والرسوم</span></span>
-    </a>
-    <a class="pill" href="${pillHref}">${esc(pillLabel)}</a>
-  </div>
-</header>`;
+const HERE = dirname(fileURLToPath(import.meta.url));
+const site = JSON.parse(readFileSync(join(HERE, 'data', 'site.json'), 'utf8'));
 
-const trialNote = () => `<div class="trial">${icon('info', 16)}
-  <div><b>نموذج تجريبي لمكتب افتراضي</b><span>المكتب والاسم والعنوان والأسعار هنا للتوضيح، والرسايل اللي بتوصل من الأزرار بتروح لصاحب النموذج، مش لمكتب حقيقي.</span></div>
-</div>`;
-
-const disclaimer = (office) => `<div class="disc"><b>الصفحة دي مش جهة حكومية.</b> الأرقام الرسمية هنا اتراجعت في ${checked}، وكل رقم جنبه مصدره، والرسوم ممكن تتغير وكلمة الجهة الرسمية هي النهائية. أجر المكتب هنا توضيحي للنموذج، وبيتحط أجر المكتب الحقيقي قبل النشر. مفيش طلب ولا دفع بيتم جوه الصفحة: الطلب والدفع بيتفق عليهم مع ${esc(office.name)} على واتساب.</div>`;
-
-const foot = (office, root) => `<footer class="foot">
-  <div class="row">${icon('pin', 18)}<span>${esc(office.area)}</span></div>
-  <div class="row">${icon('clock', 18)}<span>${esc(office.hours)}</span></div>
-  <div class="row">${icon('whatsapp', 18)}<span>الطلب على واتساب المكتب، ومفيش تطبيق ينزل.</span></div>
-  ${disclaimer(office)}
-  <div class="row" style="margin-top:14px;font-size:.78rem">${icon('info', 16)}
-    <span>عندك مكتب تخليص؟ <a href="${root}lil-makatib/">اعرف إزاي يبقى عندك موقع زي ده</a>.</span></div>
-</footer>`;
-
-/* ---------- office guide ---------- */
-
-function renderOffice(office, { root = './', isRoot = false }) {
-  const procs = procedures.map((p) => `<a class="proc" href="${root}p/${office.slug}/${p.id}/">
-    <div class="proc-top">
-      <span class="tile">${icon(PROC_ICON[p.id] || 'doc', 24)}</span>
-      <span><span class="proc-name">${esc(p.name)}</span><span class="proc-desc">${esc(p.short)}</span></span>
-    </div>
-    <div class="proc-meta">
-      <span class="chip">${icon('clock', 13)}${esc(timeShort[p.id] || '')}</span>
-      <span class="chip">أجر المكتب ${num(office.fees[p.id])}</span>
-      <span class="price"><span>من</span><b>${num(total(p, office))}</b><span>جنيه</span></span>
-    </div>
-  </a>`).join('\n');
-
-  const body = `${topBar(office, `${root}#list`, 'اختار إجراءك')}
-<main class="wrap">
-  ${trialNote()}
-  <section class="hero">
-    <span class="hero-kicker">${icon('spark', 13)} ${esc(office.area)}</span>
-    <h1>ورقك الحكومي، <em>بكل أرقامه</em> في مكان واحد</h1>
-    <p>الأوراق المطلوبة، والخطوات، والرسوم الرسمية لكل إجراء، وكل رقم جنبه مصدره وتاريخ مراجعته. ولو مش فاضي تلف على المكاتب، إحنا نخلّصها لك.</p>
-    <div class="stats">
-      <div class="stat"><b>${ar(procedures.length)} إجراءات</b><span>جاهزة دلوقتي</span></div>
-      <div class="stat"><b>مصدر لكل رقم</b><span>وتاريخ مراجعة</span></div>
-      <div class="stat"><b>واتساب</b><span>طلب من غير تطبيق</span></div>
-    </div>
-  </section>
-
-  <h2 class="h2" id="list">الإجراءات <span class="rule"></span> <small>اختار إجراءك</small></h2>
-  <p class="lede">دوس على أي إجراء تشوف أوراقه وخطواته وتكلفته بالتفصيل.</p>
-  <div class="procs">
-${procs}
-  </div>
-
-  <h2 class="h2" id="how">إزاي بنخلّصها لك <span class="rule"></span></h2>
-  <div class="card">
-    <ol class="steps">
-      <li>تختار الإجراء وتشوف أوراقه وخطواته وتكلفته قبل ما تتحرك.</li>
-      <li>تعلّم على الأوراق اللي جهزتها، والصفحة بتوريك الناقص.</li>
-      <li>تبعت الطلب على واتساب المكتب بضغطة، والمكتب يرد عليك برقم طلب.</li>
-      <li>تتابع الحالة على واتساب لحد ما تستلم، والدفع بالطريقة اللي اتفقتوا عليها.</li>
-    </ol>
-  </div>
-
-  <section class="cta-card">
-    <h2>مش لاقي إجراءك؟</h2>
-    <p>لو الإجراء اللي بتدوّر عليه مش في القائمة، ابعتلنا على واتساب المكتب وقولنا عليه، وهنضيفه.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="${wa(office, 'استفسار عن إجراء مش موجود في القائمة')}">${icon('whatsapp', 18)} كلّم المكتب على واتساب</a>
-      <a class="btn btn-ghost" href="#list">${icon('doc', 18)} شوف الإجراءات</a>
-    </div>
-  </section>
-
-  ${foot(office, root)}
-</main>`;
-
-  return page({
-    title: `${office.name} — دليل الإجراءات والرسوم`,
-    desc: `الأوراق والخطوات والرسوم الرسمية لأشهر ${ar(procedures.length)} إجراءات حكومية، وكل رقم جنبه مصدره وتاريخ مراجعته. ${office.name}، ${office.area}.`,
-    body,
-    canonical: isRoot ? './p/' + office.slug + '/' : undefined,
-  });
+let procedures;
+try {
+  procedures = JSON.parse(readFileSync(join(HERE, 'data', 'procedures.json'), 'utf8'));
+} catch (e) {
+  procedures = site.procedures || [];
 }
+const timeShort = site.timeShort || {};
+procedures = procedures.map((p) => ({ ...p, timeShort: timeShort[p.id] || '' }));
 
-/* ---------- procedure page ---------- */
-
-function renderProc(office, proc) {
-  const root = '../../../';
-  const officeHref = `../`;
-  const fee = office.fees[proc.id];
-  const variants = proc.variants.map((v) => `<div class="fee">
-      <span class="lbl">الرسوم الحكومية<small>${esc(v.note || v.label)}</small></span>
-      <span class="val">${egp(v.gov)}</span>
-    </div>`).join('\n');
-
-  const extras = proc.extras.map((e) => `<div class="fee">
-      <span class="lbl">${esc(e.label)}</span>
-      <span class="val">${esc(e.value)}</span>
-    </div>`).join('\n');
-
-  const docs = proc.docs.map((d, i) => `<label><input type="checkbox" id="d${i}"><span class="box">${icon('check', 14)}</span><span class="txt">${esc(d)}</span></label>`).join('\n');
-
-  const steps = proc.steps.map((s) => `<li>${esc(s)}</li>`).join('\n');
-
-  const body = `${topBar(office, officeHref, 'كل الإجراءات')}
-<main class="wrap">
-  ${trialNote()}
-  <a class="back" href="${officeHref}">${icon('back', 16)} كل الإجراءات</a>
-
-  <section class="p-hero">
-    <div class="p-hero-top">
-      <span class="tile">${icon(PROC_ICON[proc.id] || 'doc', 26)}</span>
-      <span class="tag">إجراء ${ar(proc.num)} من ${ar(procedures.length)}</span>
-    </div>
-    <h1>${esc(proc.name)}</h1>
-    <p>${esc(proc.short)}</p>
-    <div class="glance">
-      <div><small>المدة</small><b>${esc(proc.time)}</b></div>
-      <div><small>مكان التقديم</small><b>${esc(proc.where)}</b></div>
-    </div>
-    ${proc.validity ? `<p class="src" style="margin-top:10px;margin-bottom:0">الصلاحية: ${esc(proc.validity)}</p>` : ''}
-  </section>
-
-  <h2 class="h2">الأوراق المطلوبة <span class="rule"></span> <small>${ar(proc.docs.length)} أوراق</small></h2>
-  <div class="card">
-    <div class="progress"><i id="bar"></i></div>
-    <div class="chk">
-${docs}
-    </div>
-    <p class="src" style="margin-top:10px;margin-bottom:0" id="chkmsg">علّم على كل ورقة جهزتها. الاختيارات بتتحفظ على جهازك بس.</p>
-  </div>
-
-  <h2 class="h2">الخطوات <span class="rule"></span></h2>
-  <div class="card">
-    <ol class="steps">
-${steps}
-    </ol>
-    ${proc.online ? `<div class="warn" style="margin-bottom:0">${icon('info', 18)}<span>${esc(proc.online)}</span></div>` : ''}
-  </div>
-
-  <h2 class="h2">التكلفة <span class="rule"></span> <small>رسم الحكومة + أجر المكتب</small></h2>
-  <div class="card">
-${variants}
-    <div class="fee">
-      <span class="lbl">أجر ${esc(office.name)}<small>سعر توضيحي للنموذج</small></span>
-      <span class="val">${egp(fee)}</span>
-    </div>
-${extras}
-    <div class="total"><span>الإجمالي التقريبي</span><b>${egp(total(proc, office))}</b></div>
-  </div>
-
-  ${proc.caution ? `<div class="warn">${icon('shield', 18)}<span>${esc(proc.caution)}</span></div>` : ''}
-
-  <section class="cta-card">
-    <h2>خلّصها لك</h2>
-    <p>المكتب يجهزلك الأوراق ويقدم الطلب ويستلم ورقك بدل ما تروح بنفسك. ابعت طلبك على واتساب، وهيرد عليك برقم طلب تتابع بيه.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="${wa(office, proc.name)}">${icon('whatsapp', 18)} خلّصها لك</a>
-      <a class="btn btn-ghost" href="${track}">${icon('info', 18)} اسأل عن حالة طلبك</a>
-    </div>
-  </section>
-
-  <div class="card" style="margin-top:14px">
-    <p class="src" style="margin:0">المصدر: <a href="${esc(proc.sourceUrl)}" target="_blank" rel="noreferrer">${esc(proc.sourceLabel)}</a>. اتراجعت في ${checked}. الرسوم الرسمية ممكن تتغير، وكلمة الجهة الحكومية هي النهائية.</p>
-  </div>
-
-  ${foot(office, root)}
-</main>
-
-<div class="sticky">
-  <div class="sticky-in">
-    <span class="p"><small>الإجمالي التقريبي</small><b>${egp(total(proc, office))}</b></span>
-    <a class="btn btn-gold" href="${wa(office, proc.name)}">${icon('whatsapp', 18)} خلّصها لك</a>
-  </div>
-</div>
-
-<script>
-(function(){
-  var key='kh.docs.${proc.id}.v1', bar=document.getElementById('bar'), msg=document.getElementById('chkmsg');
-  var boxes=[].slice.call(document.querySelectorAll('.chk input'));
-  var saved={};
-  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
-  function paint(){
-    var n=0;
-    boxes.forEach(function(b){var on=b.checked;b.parentElement.classList.toggle('on',on);if(on)n++;});
-    if(bar)bar.style.width=(boxes.length?Math.round(n/boxes.length*100):0)+'%';
-    if(msg)msg.textContent=(n?('جاهز '+n+' من '+boxes.length+'. '):'علّم على كل ورقة جهزتها. ')+'الاختيارات بتتحفظ على جهازك بس.';
-    try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
-  }
-  boxes.forEach(function(b){
-    if(saved[b.id])b.checked=true;
-    b.addEventListener('change',function(){saved[b.id]=b.checked;paint();});
-  });
-  paint();
-})();
-</script>`;
-
-  return page({
-    title: `${proc.name} — ${office.name}`,
-    desc: `${proc.short} الأوراق المطلوبة والخطوات والرسوم، مع مصدر كل رقم. ${office.name}، ${office.area}.`,
-    body,
-  });
-}
-
-/* ---------- pitch for offices ---------- */
-
-function renderPitch(office) {
-  const root = '../../';
-  const body = `<header class="top">
-  <div class="top-in">
-    <a class="brand" href="${root}">
-      <span class="seal">${icon('stamp', 20)}</span>
-      <span><span class="brand-t">خلّصها لك</span><span class="brand-s">مواقع لمكاتب التخليص</span></span>
-    </a>
-    <a class="pill" href="${root}">الدليل</a>
-  </div>
-</header>
-<main class="wrap">
-  ${trialNote()}
-  <section class="hero">
-    <span class="hero-kicker">${icon('spark', 13)} لأصحاب مكاتب التخليص</span>
-    <h1>موقع لمكتبك، <em>جاهز يشتغل</em> من أول يوم</h1>
-    <p>نفس الدليل اللي شفته، بس باسم مكتبك ومنطقتك وأجرك إنت: الإجراءات اللي بتخلصها، وزرار طلب يوصل على واتساب مكتبك مباشرة.</p>
-  </section>
-
-  ${heroArt}
-
-  <h2 class="h2">اللي المكتب بياخده <span class="rule"></span></h2>
-  <div class="card">
-    <div class="feat">${icon('doc', 20)}<div><b>صفحة باسم مكتبك</b><span>منطقتك ومواعيدك، بلينك واحد تبعته لأي حد.</span></div></div>
-    <div class="feat">${icon('wallet', 20)}<div><b>أجرك جنب رسم الحكومة</b><span>الإجراءات اللي بتشتغلها بس، والسعر واضح من أول نظرة.</span></div></div>
-    <div class="feat">${icon('whatsapp', 20)}<div><b>زرار طلب على واتسابك</b><span>رسالة جاهزة فيها الخدمة المطلوبة، من غير ما العميل يسأل.</span></div></div>
-    <div class="feat">${icon('check', 20)}<div><b>قائمة أوراق للعميل</b><span>يعلّم على اللي جهزه من موبايله، فتقل أسئلة «ناقصني إيه».</span></div></div>
-    <div class="feat">${icon('shield', 20)}<div><b>مصدر لكل رقم</b><span>الرسوم الحكومية محدثة، وكل رقم جنبه مصدره وتاريخ مراجعته.</span></div></div>
-    <div class="feat">${icon('phone', 20)}<div><b>مكتبك لوحده</b><span>كل مكتب على صفحته، ومفيش مكتب بيشوف بيانات مكتب تاني.</span></div></div>
-  </div>
-
-  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
-  <div class="card">
-    <ol class="steps">
-      <li>تكلمنا على واتساب وقولنا اسم المكتب والمنطقة.</li>
-      <li>تقولنا الإجراءات اللي بتخلصها وأجرك في كل واحدة.</li>
-      <li>نجهز صفحتك ونبعتلك اللينك تراجعه قبل ما يتنشر.</li>
-      <li>تنشر اللينك في فيسبوك أو على كروت أو لافتة على باب المكتب.</li>
-    </ol>
-  </div>
-
-  <section class="cta-card">
-    <h2>ابدأ بمكتبك</h2>
-    <p>الاشتراك وسعره بيتفق عليهم على واتساب، على حسب عدد الإجراءات اللي عايزها.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="${landing}">${icon('whatsapp', 18)} اطلب موقع مكتبك</a>
-      <a class="btn btn-ghost" href="${root}p/${office.slug}/">${icon('back', 16)} شوف الدليل شغال</a>
-    </div>
-  </section>
-
-  ${foot(office, root)}
-</main>`;
-
-  return page({
-    title: 'خلّصها لك — مواقع لمكاتب التخليص',
-    desc: 'موقع لمكتب التخليص بتاعك: الإجراءات اللي بتخلصها وأجرك، وكل رقم جنبه مصدره، وزرار طلب يوصل على واتساب مكتبك.',
-    body,
-  });
-}
-
-/* ---------- write ---------- */
+const categories = site.categories || [];
+const faq = site.faq || [];
+const offices = site.offices || [];
+const siteUrl = site.siteUrl || 'https://aliweekaa.github.io/khallesha/';
+const checked = site.checked || '';
+const landing = site.landing || '';
 
 const write = (path, html) => {
   const full = join(HERE, path);
@@ -511,16 +260,48 @@ if (existsSync(pDir)) rmSync(pDir, { recursive: true, force: true });
 
 const out = [];
 const first = offices[0];
-out.push(write('index.html', renderOffice(first, { root: './', isRoot: true })));
-out.push(write('lil-makatib/index.html', renderPitch(first)));
+
+out.push(write('index.html', renderOffice(first, {
+  off: `./p/${first.slug}/`, site: './', procedures, categories, checked, siteUrl, isRoot: true, faq,
+})));
+out.push(write('lil-makatib/index.html', renderPitch(first, { site: '../', siteUrl, checked, procedures, landing })));
+out.push(write('en/index.html', renderPitchEn(first, { site: '../', siteUrl, checked, procedures, landing })));
+out.push(write('404.html', render404(first, procedures, { off: `${siteUrl}p/${first.slug}/`, site: siteUrl, checked })));
+out.push(write('.nojekyll', ''));
 
 for (const office of offices) {
-  out.push(write(`p/${office.slug}/index.html`, renderOffice(office, { root: '../../' })));
+  const base = `p/${office.slug}`;
+  out.push(write(`${base}/index.html`, renderOffice(office, {
+    off: './', site: '../../', procedures, categories, checked, siteUrl, isRoot: false, faq,
+  })));
   for (const proc of procedures) {
-    out.push(write(`p/${office.slug}/${proc.id}/index.html`, renderProc(office, proc)));
+    out.push(write(`${base}/${proc.id}/index.html`, renderProc(office, proc, {
+      off: '../', site: '../../../', procedures, categories, checked, siteUrl,
+    })));
   }
+  out.push(write(`${base}/calc/index.html`, renderCalculator(office, procedures, { off: '../', site: '../../../', checked, siteUrl })));
+  out.push(write(`${base}/prices/index.html`, renderPrices(office, procedures, { off: '../', site: '../../../', checked, siteUrl })));
+  out.push(write(`${base}/faq/index.html`, renderFaq(office, procedures, faq, { off: '../', site: '../../../', checked, siteUrl })));
+  out.push(write(`${base}/track/index.html`, renderTrack(office, { off: '../', site: '../../../', checked, siteUrl })));
 }
 
+// sitemap + robots
+const urls = [siteUrl];
+for (const office of offices) {
+  const b = `${siteUrl}p/${office.slug}/`;
+  urls.push(b, `${b}calc/`, `${b}prices/`, `${b}faq/`, `${b}track/`);
+  for (const proc of procedures) urls.push(`${b}${proc.id}/`);
+}
+urls.push(`${siteUrl}lil-makatib/`, `${siteUrl}en/`);
+const lastmod = site.updated || new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+out.push(write('sitemap.xml', sitemap));
+out.push(write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`));
+
 const totalBytes = out.reduce((a, [, b]) => a + b, 0);
-console.log(`${out.length} صفحة، ${(totalBytes / 1024).toFixed(1)} كيلوبايت`);
-for (const [p, b] of out.slice(0, 4)) console.log(`  ${p}  ${(b / 1024).toFixed(1)}KB`);
+console.log(`${out.length} ملف، ${(totalBytes / 1024).toFixed(1)} كيلوبايت`);
+for (const [p, b] of out) console.log(`  ${p}  ${(b / 1024).toFixed(1)}KB`);
