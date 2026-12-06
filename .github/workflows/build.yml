@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/**'
       - 'build.mjs'
+      - 'lib/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
