@@ -291,6 +291,22 @@ function renderProc(p) {
   }
 
   const v = p.verified;
+  const feeCard = `  <div class="card brk">
+    <h2 class="h2" style="margin-top:0">الرسوم <span class="rule"></span></h2>
+    ${p.feeNotice ? `<div class="warn" style="margin-bottom:12px">${icon('info', 18)}<span><b>${esc(p.feeNotice)}</b></span></div>` : ''}
+    ${required.map(feeRow).join('')}
+    ${alts.length ? `<div class="note" style="margin:10px 0 4px">بدايل بتحل محل الرسم الأساسي:</div>${alts.map(feeRow).join('')}` : ''}
+    ${addons.length ? `<div class="note" style="margin:10px 0 4px">إضافات اختيارية:</div>${addons.map(feeRow).join('')}` : ''}
+    ${unknowns.length ? `<div class="note" style="margin:14px 0 4px">بنود بنعرف إنها موجودة بس مبلغها مش معلن:</div>${unknowns.map(feeRow).join('')}` : ''}
+    ${knownFees.some((f) => f.status === 'official') ? `<div class="tot"><span>الرسوم الرسمية المطلوبة${required.some((f) => f.status === 'unknown') ? ' (المعروف منها)' : ''}</span><b>${money(reqKnown)}</b></div>` : ''}
+    ${unknowns.length ? `<div class="warn" style="margin-top:12px">${icon('info', 18)}<span><b>فيه ${ar(String(unknowns.length))} بند لسه غير مؤكد</b> (${unknowns.map((f) => esc(f.label)).join(' · ')}). ${knownFees.some((f) => f.status === 'official') ? 'الرقم اللي فوق بيغطي الرسوم الرسمية المعلنة بس، ومش إجمالي اللي هتدفعه.' : 'مفيش إجمالي هنا لأن مفيش رسم رسمي مؤكد.'} البنود دي بنقول عليها غير مؤكد بدل ما نحط صفر.</span></div>` : ''}
+    <div class="note" style="margin-top:10px">الرسوم الرسمية بتتغير بقرار وزاري، والكلمة النهائية للجهة عند الشباك.</div>
+  </div>
+`;
+  const docsCard = `  <div class="card">
+    <h2 class="h2" style="margin-top:0">الأوراق المطلوبة <span class="rule"></span></h2>
+    <ul class="steps2">${(p.documents || []).map((d) => `<li>${esc(d.text)}<br>${srcLine(d.source)}</li>`).join('')}</ul>
+  </div>`;
   const body = `<main class="wrap">
   <a class="back no-print" href="${SITE}">${icon('back', 16)} كل الإجراءات</a>
 
@@ -311,16 +327,7 @@ function renderProc(p) {
     ${v.summary ? `<p class="note" style="margin-top:8px">${esc(v.summary)}</p>` : ''}
   </div>
 
-  <div class="card brk">
-    <h2 class="h2" style="margin-top:0">الرسوم <span class="rule"></span></h2>
-    ${required.map(feeRow).join('')}
-    ${alts.length ? `<div class="note" style="margin:10px 0 4px">بدايل بتحل محل الرسم الأساسي:</div>${alts.map(feeRow).join('')}` : ''}
-    ${addons.length ? `<div class="note" style="margin:10px 0 4px">إضافات اختيارية:</div>${addons.map(feeRow).join('')}` : ''}
-    ${unknowns.length ? `<div class="note" style="margin:14px 0 4px">بنود بنعرف إنها موجودة بس مبلغها مش معلن:</div>${unknowns.map(feeRow).join('')}` : ''}
-    <div class="tot"><span>الرسوم الرسمية المطلوبة${required.some((f) => f.status === 'unknown') ? ' (المعروف منها)' : ''}</span><b>${money(reqKnown)}</b></div>
-    ${unknowns.length ? `<div class="warn" style="margin-top:12px">${icon('info', 18)}<span><b>فيه ${ar(String(unknowns.length))} بند لسه غير مؤكد</b> (${unknowns.map((f) => esc(f.label)).join(' · ')}). الرقم اللي فوق بيغطي الرسوم الرسمية المعلنة بس، ومش إجمالي اللي هتدفعه. البنود دي بنقول عليها غير مؤكد بدل ما نحط صفر.</span></div>` : ''}
-    <div class="note" style="margin-top:10px">الرسوم الرسمية بتتغير بقرار وزاري، والكلمة النهائية للجهة عند الشباك.</div>
-  </div>
+${p.feesLast ? docsCard + feeCard : feeCard}
 
   ${(p.conflicts || []).length ? `<div class="card">
     <h2 class="h2" style="margin-top:0">مصادر بتقول حاجة تانية <span class="rule"></span></h2>
@@ -328,10 +335,7 @@ function renderProc(p) {
     <p class="note">بنكتب الفرق زي ما هو، ومش بنختار الرقم اللي يعجبنا.</p>
   </div>` : ''}
 
-  <div class="card">
-    <h2 class="h2" style="margin-top:0">الأوراق المطلوبة <span class="rule"></span></h2>
-    <ul class="steps2">${(p.documents || []).map((d) => `<li>${esc(d.text)}<br>${srcLine(d.source)}</li>`).join('')}</ul>
-  </div>
+${p.feesLast ? '' : docsCard}
 
   <div class="card">
     <h2 class="h2" style="margin-top:0">الخطوات <span class="rule"></span></h2>
