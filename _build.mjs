@@ -163,7 +163,11 @@ const shell = ({ title, desc, body, path, jsonld }) => page({ title, desc, body:
 function procCard(p) {
   const isV = p.status === 'verified';
   const base = (p.fees || []).find((f) => !f.optional && !f.exclusiveWith && typeof f.amount === 'number');
-  const right = isV && base ? `<span class="price"><span>الرسم الرسمي</span><b>${num(base.amount)}</b><span>جنيه</span></span>` : `<span class="chip">قيد التحقق</span>`;
+  const right = base && base.status === 'official'
+    ? `<span class="price"><span>الرسم الرسمي</span><b>${num(base.amount)}</b><span>جنيه</span></span>`
+    : base
+      ? `<span class="price"><span>تقديري (مش رسمي)</span><b>${num(base.amount)}</b><span>جنيه</span></span>`
+      : `<span class="chip">الرسم: غير مؤكد</span>`;
   return `<a class="proc" href="${procHref(p)}" data-cat="${esc(p.category)}" data-kw="${esc([p.title, p.short].join(' '))}">
     <div class="proc-top">
       <span class="tile">${icon(PROC_ICON[p.id] || 'doc', 24)}</span>
