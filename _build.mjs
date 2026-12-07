@@ -571,23 +571,19 @@ const GOVS = ['الإسكندرية', 'القاهرة', 'الجيزة', 'الق�
 
 function renderOrder() {
   const R = M.request || {};
-  const hidden = Object.entries(R.hidden || {}).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('\n    ');
+  const relay = !!(R.endpoint);
+  const EMAIL = R.email || '';
+  const hidden = relay ? Object.entries(R.hidden || {}).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('\n    ') : '';
   const body = `<main class="wrap">
   <a class="back no-print" href="${SITE}">${icon('back', 16)} الرئيسية</a>
   <section class="p-hero">
     <div class="p-hero-top"><span class="tile">${icon('doc', 26)}</span></div>
     <h1>اطلب خدمة</h1>
-    <p>قولنا محتاج إيه ونتواصل معاك على واتساب. مبنطلبش منك رقمك القومي ولا صور مستندات على الموقع، ومفيش أي دفع على الموقع.</p>
+    <p>املأ الطلب، وبعدين ابعته على واتساب أو على الإيميل — الرسالة بتتجهز لوحدها بكل التفاصيل. مبنطلبش منك رقمك القومي ولا صور مستندات، ومفيش أي دفع على الموقع.</p>
   </section>
 
-  <form class="card" id="f" method="POST" action="${esc(R.endpoint || '')}">
+  <form class="card" id="f" novalidate ${relay ? `method="POST" action="${esc(R.endpoint)}"` : ''}>
     ${hidden}
-    <input type="hidden" name="_subject" value="${esc(R.subject || 'طلب جديد')}">
-    <input type="hidden" name="_next" id="next" value="">
-    <input type="hidden" name="كود الطلب" id="hcode" value="">
-    <input type="hidden" name="الإجراء" id="hproc" value="">
-    <input type="hidden" name="نوع الطلب" id="htype" value="">
-    <input type="hidden" name="عدد الطلبات" id="hcount" value="1">
     <div class="field">
       <label class="lab" for="p">الإجراء</label>
       <select id="p">${PROCS.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}${p.status === 'verified' ? '' : ' (قيد التحقق)'}</option>`).join('')}</select>
@@ -606,45 +602,55 @@ function renderOrder() {
     </div>
     <div class="field">
       <label class="lab" for="nm">الاسم</label>
-      <input id="nm" name="الاسم" type="text" autocomplete="name" placeholder="اسمك زي ما تحب نناديك بيه" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line)">
+      <input id="nm" type="text" autocomplete="name" placeholder="اسمك زي ما تحب نناديك بيه" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line)">
     </div>
     <div class="field">
       <label class="lab" for="ph">رقم الواتساب</label>
-      <input id="ph" name="رقم الواتساب" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);direction:ltr;text-align:left">
+      <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);direction:ltr;text-align:left">
       <span class="hint">عشان نرد عليك. مبنستخدمهوش لأي حاجة تانية.</span>
     </div>
     <div class="field">
       <label class="lab" for="gov">المحافظة</label>
-      <select id="gov" name="المحافظة">${GOVS.map((g) => `<option>${esc(g)}</option>`).join('')}</select>
+      <select id="gov">${GOVS.map((g) => `<option>${esc(g)}</option>`).join('')}</select>
     </div>
     <div class="field">
       <label class="lab" for="nt">أي تفاصيل تحب تضيفها؟ (اختياري)</label>
-      <textarea id="nt" name="ملاحظات" rows="3" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line)" placeholder="مثال: جواز لأول مرة، وعايزه مستعجل"></textarea>
+      <textarea id="nt" rows="3" style="width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line)" placeholder="مثال: جواز لأول مرة، وعايزه مستعجل"></textarea>
     </div>
     <label style="display:flex;gap:9px;align-items:flex-start;font-size:.84rem;line-height:1.7;color:#3D4759;margin-top:6px">
       <input type="checkbox" id="ok" style="margin-top:4px">
       <span>موافق إن ${esc(M.brand)} تتواصل معايا على واتساب بخصوص الطلب ده.</span>
     </label>
     <div class="row-2" style="margin-top:14px">
-      <button class="btn btn-gold" type="submit" id="send">${icon('doc', 18)} ابعت الطلب</button>
-      <a class="btn btn-soft" id="wa" href="https://wa.me/${WA}">${icon('whatsapp', 18)} كمّل على واتساب</a>
+      <a class="btn btn-gold" id="wa" href="#">${icon('whatsapp', 18)} ابعت على واتساب</a>
+      <a class="btn btn-soft" id="mail" href="#">${icon('doc', 18)} ابعت على الإيميل</a>
     </div>
+    ${relay ? `<button class="btn btn-gold" type="submit" style="margin-top:10px;width:100%">ابعت من الموقع</button>` : ''}
     <p class="note" id="err" style="color:#A3391F;margin-top:10px" hidden></p>
-    <p class="note" style="margin-top:10px">مبنطلبش رقمك القومي ولا صور مستندات. لو محتاجين حاجة من المستندات، بنطلبها منك على واتساب بعد ما نتفق.</p>
+    <p class="note" style="margin-top:10px">الرسالة بتتفتح في واتساب أو برنامج الإيميل عندك، وإنت اللي بتبعت. الكود اللي جوه الرسالة هو اللي بنتابع بيه الطلب.</p>
+    <p class="note" style="margin-top:6px">مبنطلبش رقمك القومي ولا صور مستندات. لو محتاجين حاجة من المستندات، بنطلبها منك على واتساب بعد ما نتفق.</p>
   </form>
 </main>
 <script>
 (function(){
-  var DATA=${JSON.stringify(verifiedProcs.map((p) => ({ id: p.id, title: p.title, fees: (p.fees || []).map((f) => ({ id: f.id, label: f.label, amount: f.amount, status: f.status, optional: !!f.optional, exclusive: f.exclusiveWith || '' })) })))};
-  var THANKS=${JSON.stringify(SITE + ((R.thanks) || 'thanks/'))};
+  var DATA=${JSON.stringify(verifiedProcs.map((p) => ({ id: p.id, title: p.title, fees: (p.fees || []).map((f) => ({ id: f.id, label: f.label, amount: f.amount, status: f.status, optional: !!f.optional })) })))};
+  var PHONE=${JSON.stringify(WA)}, EMAIL=${JSON.stringify(EMAIL)};
   var byId={}; DATA.forEach(function(p){byId[p.id]=p;});
   var f=document.getElementById('f'), sel=document.getElementById('p'), seg=document.getElementById('seg'), typeWrap=document.getElementById('typeWrap'),
       cnt=document.getElementById('cnt'), nm=document.getElementById('nm'), ph=document.getElementById('ph'), gov=document.getElementById('gov'),
-      nt=document.getElementById('nt'), ok=document.getElementById('ok'), err=document.getElementById('err'), send=document.getElementById('send'),
-      wa=document.getElementById('wa'), nextEl=document.getElementById('next'), hcode=document.getElementById('hcode'),
-      hproc=document.getElementById('hproc'), htype=document.getElementById('htype'), hcount=document.getElementById('hcount');
+      nt=document.getElementById('nt'), ok=document.getElementById('ok'), err=document.getElementById('err'),
+      wa=document.getElementById('wa'), mail=document.getElementById('mail');
   var variant='';
   function count(){var n=parseInt(cnt.value,10); if(!(n>0))n=1; if(n>10)n=10; cnt.value=n; return n;}
+  function makeCode(){
+    var d=new Date(), p=function(x){return (x<10?'0':'')+x;};
+    var s='KH-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-';
+    var a=new Uint8Array(3); (window.crypto||window.msCrypto).getRandomValues(a);
+    var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    for(var i=0;i<3;i++) s+=al[a[i]%al.length];
+    return s;
+  }
+  var CODE=makeCode();
   function renderSeg(){
     var p=byId[sel.value];
     if(!p){ typeWrap.hidden=true; seg.innerHTML=''; variant=''; return; }
@@ -664,33 +670,34 @@ function renderOrder() {
     });
     sync();
   }
-  function current(){
+  function summary(){
     var p=byId[sel.value];
     var v=p?(p.fees.filter(function(x){return x.id===variant;})[0]||null):null;
-    return {p:p, v:v, n:count()};
-  }
-  function summary(){
-    var c=current(), lines=['طلب جديد — '+${JSON.stringify(M.brand)}, 'الإجراء: '+(c.p?c.p.title:'—'), 'نوع الطلب: '+(c.v?c.v.label:'—')];
-    if(c.n>1) lines.push('عدد الطلبات: '+c.n);
+    var n=count();
+    var lines=['طلب جديد — '+${JSON.stringify(M.brand)}, 'الإجراء: '+(p?p.title:'—'), 'نوع الطلب: '+(v?v.label:'—')];
+    if(n>1) lines.push('عدد الطلبات: '+n);
     lines.push('الاسم: '+(nm.value||'—'), 'رقم الواتساب: '+(ph.value||'—'), 'المحافظة: '+gov.value);
     if(nt.value) lines.push('ملاحظات: '+nt.value);
+    lines.push('كود الطلب: '+CODE);
     return lines.join('\\n');
   }
   function sync(){
-    var c=current();
-    hproc.value=c.p?c.p.title:'';
-    htype.value=c.v?c.v.label:'';
-    hcount.value=c.n;
-    wa.href='https://wa.me/${WA}?text='+encodeURIComponent(summary());
+    var t=summary();
+    wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('طلب جديد '+CODE)+'&body='+encodeURIComponent(t);
   }
   function show(m){ err.textContent=m; err.hidden=!m; }
-  function makeCode(){
-    var d=new Date(), p=function(x){return (x<10?'0':'')+x;};
-    var s='KH-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-';
-    var a=new Uint8Array(3); (window.crypto||window.msCrypto).getRandomValues(a);
-    var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    for(var i=0;i<3;i++) s+=al[a[i]%al.length];
-    return s;
+  function check(e){
+    show('');
+    if(nm.value.trim().length<2){ e.preventDefault(); return show('اكتب اسمك الأول.'); }
+    var digits=ph.value.replace(/[^0-9]/g,'');
+    if(digits.length<8){ e.preventDefault(); return show('رقم الواتساب شكله ناقص. اكتبه بالكود الدولي لو مش مصري.'); }
+    if(!ok.checked){ e.preventDefault(); return show('محتاجين موافقتك على التواصل على واتساب.'); }
+  }
+  wa.addEventListener('click',check);
+  mail.addEventListener('click',check);
+  if(f.getAttribute('method')){
+    f.addEventListener('submit',function(e){ check(e); });
   }
   sel.addEventListener('change',renderSeg);
   [nm,ph,nt].forEach(function(el){el.addEventListener('input',sync);});
@@ -698,23 +705,12 @@ function renderOrder() {
   document.getElementById('minus').addEventListener('click',function(){cnt.value=Math.max(1,count()-1);sync();});
   document.getElementById('plus').addEventListener('click',function(){cnt.value=Math.min(10,count()+1);sync();});
   cnt.addEventListener('input',sync);
-  f.addEventListener('submit',function(e){
-    show('');
-    if(nm.value.trim().length<2){ e.preventDefault(); return show('اكتب اسمك الأول.'); }
-    var digits=ph.value.replace(/[^0-9]/g,'');
-    if(digits.length<8){ e.preventDefault(); return show('رقم الواتساب شكله ناقص. اكتبه بالكود الدولي لو مش مصري.'); }
-    if(!ok.checked){ e.preventDefault(); return show('محتاجين موافقتك على التواصل على واتساب.'); }
-    var code=makeCode();
-    hcode.value=code;
-    nextEl.value=THANKS+'?code='+encodeURIComponent(code);
-    send.disabled=true;
-  });
   var pre=(location.search.match(/[?&]p=([a-z0-9-]+)/)||[])[1];
   if(pre&&byId[pre]) sel.value=pre;
   renderSeg(); sync();
 })();
 </script>`;
-  return shell({ title: `اطلب خدمة — ${M.brand}`, desc: 'ابعت طلب خدمة تخليص أوراقك: الإجراء ورقم تواصلك بس. مفيش رقم قومي ولا صور مستندات ولا دفع على الموقع.', body, path: 'order/' });
+  return shell({ title: `اطلب خدمة — ${M.brand}`, desc: 'جهّز طلب خدمة تخليص أوراقك وابعته على واتساب أو إيميل: الإجراء ورقم تواصلك بس. مفيش رقم قومي ولا صور مستندات ولا دفع على الموقع.', body, path: 'order/' });
 }
 
 function renderThanks() {
@@ -792,7 +788,7 @@ for (const p of PROCS) write(`p/${p.id}/index.html`, renderProc(p));
 write('calc/index.html', renderCalc());
 write('how-we-verify/index.html', renderVerify());
 write('order/index.html', renderOrder());
-write('thanks/index.html', renderThanks());
+if (M.request && M.request.endpoint) write('thanks/index.html', renderThanks());
 write('404.html', render404());
 
 // روابط قديمة من النسخة التجريبية
