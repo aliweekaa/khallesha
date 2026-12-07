@@ -390,7 +390,7 @@ details.q .a a{color:#0B4FA8;text-decoration:underline}
     var hasOff=p.fees.some(function(f){return f.status==='official';});
     if(hasOff){ tot.innerHTML = fm(known)+' جنيه'; totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية'; }
     else if(est>0){ tot.innerHTML = fm(est)+' جنيه (تقدير)'; totlab.textContent = 'تقدير من الصحافة، مش رسمي'; }
-    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'الرسوم الرسمية'; }
+    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'إجمالي الرسوم'; }
     meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (!hasOff ? 'مفيش رسم رسمي مقروء للإجراء ده. أي رقم ظاهر تقدير من الصحافة مش مؤكد، وبنود غير مؤكدة (لو فيه) مش داخلة فيه. هنأكد الرقم الفعلي قبل ما ناخد منك أي فلوس.' : unknown.length
       ? 'بيجمع الرسوم الرسمية اللي ليها مصدر معلن بس. فيه '+an(unknown.length)+' بند لسه غير مؤكد ('+unknown.join(' · ')+')، ومش داخل في الرقم. إجمالي اللي هتدفعه مش معروف غير لما البنود دي تتأكد.'
       : 'بيجمع الرسوم الرسمية المعلنة للإجراء ده. أجر خدمة '+"خلّصها"+' بيتفق عليه قبل التنفيذ ومش داخل في الرقم.')
