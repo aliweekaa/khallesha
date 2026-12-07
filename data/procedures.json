@@ -9,7 +9,7 @@
     "reviewDays": 90,
     "disclosure": "خلّصها دليل وخدمة مستقلة، ومش جهة حكومية ومش تابعة لأي جهة حكومية. الأرقام اللي هنا منقولة من مصادرها، والكلمة النهائية دايمًا للجهة الرسمية.",
     "request": {
-      "endpoint": "https://formsubmit.co/Ali.weeka.nmi+khallesha@gmail.com",
+      "endpoint": "",
       "accessKey": "",
       "subject": "طلب جديد من خلّصها",
       "thanks": "thanks/",
@@ -17,7 +17,8 @@
         "_captcha": "false",
         "_template": "table",
         "_honey": ""
-      }
+      },
+      "email": "Ali.weeka.nmi+khallesha@gmail.com"
     },
     "categories": [
       {
