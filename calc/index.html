@@ -368,7 +368,7 @@ details.q .a a{color:#0B4FA8;text-decoration:underline}
     });
   }
   function calc(){
-    var p=byId[sel.value], n=count(), html='', known=0, unknown=[];
+    var p=byId[sel.value], n=count(), html='', known=0, est=0, unknown=[];
     unknownFees(p).forEach(function(f){
       unknown.push(f.label);
       html += '<div class="fee"><span class="lbl">'+f.label+' '+badge(f.status)+
@@ -379,7 +379,7 @@ details.q .a a{color:#0B4FA8;text-decoration:underline}
       if(f.status==='unknown') return;
       var on = f.optional ? picked[f.id] : picked[f.id];
       if(!on) return;
-      if(typeof f.amount==='number'){ known += f.amount*n; }
+      if(typeof f.amount==='number'){ if(f.status==='official'){ known += f.amount*n; } else { est += f.amount*n; } }
       else { unknown.push(f.label); }
       html += '<div class="fee"><span class="lbl">'+f.label+' '+badge(f.status)+
         (f.note?'<span class="note">'+f.note+'</span>':'')+srcLine(f)+'</span>'+
@@ -387,14 +387,16 @@ details.q .a a{color:#0B4FA8;text-decoration:underline}
     });
     if(n>1){ html += '<div class="fee ghost"><span class="lbl">العدد</span><span class="val">'+an(n)+' طلبات × سعر الطلب</span></div>'; }
     rows.innerHTML=html;
-    tot.innerHTML = fm(known)+' جنيه';
-    totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية';
-    meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (unknown.length
+    var hasOff=p.fees.some(function(f){return f.status==='official';});
+    if(hasOff){ tot.innerHTML = fm(known)+' جنيه'; totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية'; }
+    else if(est>0){ tot.innerHTML = fm(est)+' جنيه (تقدير)'; totlab.textContent = 'تقدير من الصحافة، مش رسمي'; }
+    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'الرسوم الرسمية'; }
+    meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (!hasOff ? 'مفيش رسم رسمي مقروء للإجراء ده. أي رقم ظاهر تقدير من الصحافة مش مؤكد، وبنود غير مؤكدة (لو فيه) مش داخلة فيه. هنأكد الرقم الفعلي قبل ما ناخد منك أي فلوس.' : unknown.length
       ? 'بيجمع الرسوم الرسمية اللي ليها مصدر معلن بس. فيه '+an(unknown.length)+' بند لسه غير مؤكد ('+unknown.join(' · ')+')، ومش داخل في الرقم. إجمالي اللي هتدفعه مش معروف غير لما البنود دي تتأكد.'
       : 'بيجمع الرسوم الرسمية المعلنة للإجراء ده. أجر خدمة '+"خلّصها"+' بيتفق عليه قبل التنفيذ ومش داخل في الرقم.')
       + ' اتراجع في '+an(p.at.split('-')[2])+'/'+an(p.at.split('-')[1])+'/'+an(p.at.split('-')[0])+'.';
     plink.href='https://aliweekaa.github.io/khallesha/p/'+p.id+'/';
-    var txt='طلب جديد ('+"خلّصها"+')\nالخدمة: '+p.title+'\nالعدد: '+n+'\nالرسوم الرسمية المعروفة: '+fm(known)+' جنيه'+
+    var txt='طلب جديد ('+"خلّصها"+')\nالخدمة: '+p.title+'\nالعدد: '+n+'\n'+(hasOff ? 'الرسوم الرسمية المعروفة: '+fm(known)+' جنيه' : (est>0 ? 'تقدير من الصحافة (مش رسمي): '+fm(est)+' جنيه' : 'الرسوم: لسه غير مؤكدة'))+
       (unknown.length? '\nبنود غير مؤكدة: '+unknown.join(' · ') : '')+'\nالاسم:\nرقم الواتساب:\nالمحافظة:';
     waBtn.href='https://aliweekaa.github.io/khallesha/order/?p='+p.id+'&t='+encodeURIComponent(txt);
   }

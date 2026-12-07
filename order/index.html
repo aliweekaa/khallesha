@@ -355,7 +355,7 @@ details.q .a a{color:#0B4FA8;text-decoration:underline}
     var base=p.fees.filter(function(x){return !x.optional && x.status!=='unknown';});
     variant=base.length?base[0].id:'';
     seg.innerHTML=base.map(function(x,i){
-      var v=(typeof x.amount==='number')? Number(x.amount).toLocaleString('en-US')+' جنيه' : 'الرسوم غير مؤكدة';
+      var v=(typeof x.amount==='number')? Number(x.amount).toLocaleString('en-US')+' جنيه'+(x.status==='estimated'?' (تقدير)':'') : 'الرسوم غير مؤكدة';
       return '<label class="'+(i===0?'on':'')+'"><input type="radio" name="v" value="'+x.id+'"'+(i===0?' checked':'')+'><b>'+x.label+'</b><span>'+v+'</span></label>';
     }).join('');
     [].slice.call(seg.querySelectorAll('input')).forEach(function(r){
