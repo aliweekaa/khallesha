@@ -187,6 +187,7 @@ function renderHome() {
       <div class="stat"><b>مصدر لكل رقم</b><span>وتاريخ مراجعة</span></div>
       <div class="stat"><b>غير مؤكد ≠ صفر</b><span>بنقول مش عارفين</span></div>
     </div>
+    <p class="note" style="margin-top:12px"><b>متحقق</b> معناها إن الأوراق والقواعد اتقرت من صفحة رسمية وتاريخ قراءتها مكتوب. <b>تقديري</b> رقم من الصحافة ومكتوب عليه كده، و<b>غير مؤكد</b> بند موجود ومش عارفين مبلغه، ومبنحطش مكانه صفر.</p>
     <div class="hero-actions no-print">
       <a class="btn btn-gold" href="${SITE}calc/">${icon('wallet', 18)} احسب الرسوم</a>
       <a class="btn btn-soft" href="${SITE}order/">${icon('whatsapp', 18)} اطلب خدمة</a>
@@ -262,6 +263,7 @@ function feeRow(f) {
   </div>`;
 }
 
+const CONF = { civil: 'السجل المدني (استفسارات القطاع ١٦٥٨٢) أو الشباك', traffic: 'قسم المرور المختص', security: 'قسم الشرطة اللي بيصدر الصحيفة' };
 function renderProc(p) {
   const isV = p.status === 'verified';
   const fees = p.fees || [];
@@ -293,6 +295,7 @@ function renderProc(p) {
   const v = p.verified;
   const feeCard = `  <div class="card brk">
     <h2 class="h2" style="margin-top:0">الرسوم <span class="rule"></span></h2>
+    ${knownFees.some((f) => f.status === 'official') ? '' : `<div class="note" style="margin-bottom:12px"><b>قبل ما ناخد منك أي فلوس:</b> بنأكد الرسم الفعلي من ${CONF[p.category] || 'الجهة'}، ونبعتلك على واتساب الرقم واسم اللي أكده وتاريخه. مفيش دفع غير بعد ما توافق على الرقم ده.</div>`}
     ${p.feeNotice ? `<div class="warn" style="margin-bottom:12px">${icon('info', 18)}<span><b>${esc(p.feeNotice)}</b></span></div>` : ''}
     ${required.map(feeRow).join('')}
     ${alts.length ? `<div class="note" style="margin:10px 0 4px">بدايل بتحل محل الرسم الأساسي:</div>${alts.map(feeRow).join('')}` : ''}
@@ -480,7 +483,7 @@ function renderCalc() {
     });
   }
   function calc(){
-    var p=byId[sel.value], n=count(), html='', known=0, unknown=[];
+    var p=byId[sel.value], n=count(), html='', known=0, est=0, unknown=[];
     unknownFees(p).forEach(function(f){
       unknown.push(f.label);
       html += '<div class="fee"><span class="lbl">'+f.label+' '+badge(f.status)+
@@ -491,7 +494,7 @@ function renderCalc() {
       if(f.status==='unknown') return;
       var on = f.optional ? picked[f.id] : picked[f.id];
       if(!on) return;
-      if(typeof f.amount==='number'){ known += f.amount*n; }
+      if(typeof f.amount==='number'){ if(f.status==='official'){ known += f.amount*n; } else { est += f.amount*n; } }
       else { unknown.push(f.label); }
       html += '<div class="fee"><span class="lbl">'+f.label+' '+badge(f.status)+
         (f.note?'<span class="note">'+f.note+'</span>':'')+srcLine(f)+'</span>'+
@@ -499,14 +502,16 @@ function renderCalc() {
     });
     if(n>1){ html += '<div class="fee ghost"><span class="lbl">العدد</span><span class="val">'+an(n)+' طلبات × سعر الطلب</span></div>'; }
     rows.innerHTML=html;
-    tot.innerHTML = fm(known)+' جنيه';
-    totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية';
-    meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (unknown.length
+    var hasOff=p.fees.some(function(f){return f.status==='official';});
+    if(hasOff){ tot.innerHTML = fm(known)+' جنيه'; totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية'; }
+    else if(est>0){ tot.innerHTML = fm(est)+' جنيه (تقدير)'; totlab.textContent = 'تقدير من الصحافة، مش رسمي'; }
+    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'الرسوم الرسمية'; }
+    meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (!hasOff ? 'مفيش رسم رسمي مقروء للإجراء ده. أي رقم ظاهر تقدير من الصحافة مش مؤكد، وبنود غير مؤكدة (لو فيه) مش داخلة فيه. هنأكد الرقم الفعلي قبل ما ناخد منك أي فلوس.' : unknown.length
       ? 'بيجمع الرسوم الرسمية اللي ليها مصدر معلن بس. فيه '+an(unknown.length)+' بند لسه غير مؤكد ('+unknown.join(' · ')+')، ومش داخل في الرقم. إجمالي اللي هتدفعه مش معروف غير لما البنود دي تتأكد.'
       : 'بيجمع الرسوم الرسمية المعلنة للإجراء ده. أجر خدمة '+${JSON.stringify(M.brand)}+' بيتفق عليه قبل التنفيذ ومش داخل في الرقم.')
       + ' اتراجع في '+an(p.at.split('-')[2])+'/'+an(p.at.split('-')[1])+'/'+an(p.at.split('-')[0])+'.';
     plink.href='${SITE}p/'+p.id+'/';
-    var txt='طلب جديد ('+${JSON.stringify(M.brand)}+')\\nالخدمة: '+p.title+'\\nالعدد: '+n+'\\nالرسوم الرسمية المعروفة: '+fm(known)+' جنيه'+
+    var txt='طلب جديد ('+${JSON.stringify(M.brand)}+')\\nالخدمة: '+p.title+'\\nالعدد: '+n+'\\n'+(hasOff ? 'الرسوم الرسمية المعروفة: '+fm(known)+' جنيه' : (est>0 ? 'تقدير من الصحافة (مش رسمي): '+fm(est)+' جنيه' : 'الرسوم: لسه غير مؤكدة'))+
       (unknown.length? '\\nبنود غير مؤكدة: '+unknown.join(' · ') : '')+'\\nالاسم:\\nرقم الواتساب:\\nالمحافظة:';
     waBtn.href='${SITE}order/?p='+p.id+'&t='+encodeURIComponent(txt);
   }
@@ -662,7 +667,7 @@ function renderOrder() {
     var base=p.fees.filter(function(x){return !x.optional && x.status!=='unknown';});
     variant=base.length?base[0].id:'';
     seg.innerHTML=base.map(function(x,i){
-      var v=(typeof x.amount==='number')? Number(x.amount).toLocaleString('en-US')+' جنيه' : 'الرسوم غير مؤكدة';
+      var v=(typeof x.amount==='number')? Number(x.amount).toLocaleString('en-US')+' جنيه'+(x.status==='estimated'?' (تقدير)':'') : 'الرسوم غير مؤكدة';
       return '<label class="'+(i===0?'on':'')+'"><input type="radio" name="v" value="'+x.id+'"'+(i===0?' checked':'')+'><b>'+x.label+'</b><span>'+v+'</span></label>';
     }).join('');
     [].slice.call(seg.querySelectorAll('input')).forEach(function(r){
