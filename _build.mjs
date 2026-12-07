@@ -215,7 +215,7 @@ function renderHome() {
 
   <div class="card">
     <div class="feat"><b>${icon('info', 20)} اللي مش متأكدين منه بنقوله</b>
-    <span>${pendingProcs.length ? `${ar(String(pendingProcs.length))} إجراء لسه تحت المراجعة ومش بنعرض لهم أرقام ولا قوائم أوراق. تقدر تسأل عنهم على واتساب وهنرد عليك من المصدر.` : 'كل الإجراءات المنشورة متحققة.'}</span></div>
+    <span>${pendingProcs.length ? `${ar(String(pendingProcs.length))} إجراء لسه تحت المراجعة ومش بنعرض لهم أرقام ولا قوائم أوراق. تقدر تسأل عنهم على واتساب وهنرد عليك من المصدر.` : 'كل الإجراءات المنشورة أوراقها وقواعدها متحققة من مصدر رسمي. الرسوم اللي مش رسمية مكتوب عليها «تقديري»، واللي مش عارفينه مكتوب عليه «غير مؤكد».'}</span></div>
   </div>
 </main>
 <script>
@@ -505,7 +505,7 @@ function renderCalc() {
     var hasOff=p.fees.some(function(f){return f.status==='official';});
     if(hasOff){ tot.innerHTML = fm(known)+' جنيه'; totlab.textContent = unknown.length ? 'المعروف من الرسوم الرسمية' : 'الرسوم الرسمية'; }
     else if(est>0){ tot.innerHTML = fm(est)+' جنيه (تقدير)'; totlab.textContent = 'تقدير من الصحافة، مش رسمي'; }
-    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'الرسوم الرسمية'; }
+    else { tot.innerHTML = 'مفيش رقم مؤكد'; totlab.textContent = 'إجمالي الرسوم'; }
     meaning.innerHTML = '<b>الرقم ده يعني إيه؟</b> ' + (!hasOff ? 'مفيش رسم رسمي مقروء للإجراء ده. أي رقم ظاهر تقدير من الصحافة مش مؤكد، وبنود غير مؤكدة (لو فيه) مش داخلة فيه. هنأكد الرقم الفعلي قبل ما ناخد منك أي فلوس.' : unknown.length
       ? 'بيجمع الرسوم الرسمية اللي ليها مصدر معلن بس. فيه '+an(unknown.length)+' بند لسه غير مؤكد ('+unknown.join(' · ')+')، ومش داخل في الرقم. إجمالي اللي هتدفعه مش معروف غير لما البنود دي تتأكد.'
       : 'بيجمع الرسوم الرسمية المعلنة للإجراء ده. أجر خدمة '+${JSON.stringify(M.brand)}+' بيتفق عليه قبل التنفيذ ومش داخل في الرقم.')
