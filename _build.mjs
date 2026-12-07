@@ -196,6 +196,7 @@ function renderHome() {
       <a class="btn btn-gold" href="${SITE}calc/">${icon('wallet', 18)} احسب الرسوم</a>
       <a class="btn btn-soft" href="${SITE}order/">${icon('whatsapp', 18)} اطلب خدمة</a>
     </div>
+    <p class="note" style="margin-top:12px">الوقت من الطلب لحد استلامك الورق بيتأكد معاك قبل ما تدفع، في نفس مكالمة تأكيد الرسم، ومدة الجهة الرسمية مكتوبة في صفحة كل إجراء.</p>
   </section>
 
   <div class="tools no-print">
