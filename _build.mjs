@@ -674,9 +674,11 @@ function renderOrder() {
     var p=byId[sel.value];
     var v=p?(p.fees.filter(function(x){return x.id===variant;})[0]||null):null;
     var n=count();
-    var lines=['طلب جديد — '+${JSON.stringify(M.brand)}, 'الإجراء: '+(p?p.title:'—'), 'نوع الطلب: '+(v?v.label:'—')];
-    if(n>1) lines.push('عدد الطلبات: '+n);
-    lines.push('الاسم: '+(nm.value||'—'), 'رقم الواتساب: '+(ph.value||'—'), 'المحافظة: '+gov.value);
+    var lines=['طلب جديد من: '+(nm.value||'—'),
+      'الإجراء: '+(p?p.title:'—')+(v?' — '+v.label:''),
+      'عدد الطلبات: '+n,
+      'رقم الواتساب: '+(ph.value||'—'),
+      'المحافظة: '+gov.value];
     if(nt.value) lines.push('ملاحظات: '+nt.value);
     lines.push('كود الطلب: '+CODE);
     return lines.join('\\n');
