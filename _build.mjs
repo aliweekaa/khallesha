@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, num, ar, icon, page, ld, PROC_ICON, heroArt } from './_ui.mjs';
+import { pitchBody, pitchLd } from './_pages-pitch.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DB = JSON.parse(readFileSync(join(HERE, 'data', 'procedures.json'), 'utf8'));
@@ -144,17 +145,21 @@ const XCSS = `<style>
 .fr-m .note{margin:0}
 .fr .src{display:block;margin-top:4px}
 .steps2 li:before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:23px;height:23px;border-radius:50%;background:#0B1B3A;color:#E3C579;font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.navlink{flex:none;color:var(--gold);text-decoration:none;font-size:.74rem;font-weight:700;white-space:nowrap;border:1px solid rgba(200,162,74,.45);border-radius:999px;padding:6px 11px;line-height:1.4}
+.navlink:hover{background:rgba(200,162,74,.12)}
+@media(max-width:359px){.navlink{display:none}}
 </style>`;
 
 const header = () => `<header class="top no-print"><div class="top-in">
   <a class="brand" href="${SITE}"><span class="seal">${icon('doc', 20)}</span><span><span class="brand-t">${esc(M.brand)}</span><span class="brand-s">دليل وخدمة مستقلة</span></span></a>
+  <a class="navlink" href="${SITE}lil-makatib/">للمكاتب</a>
   <a class="pill" href="${SITE}order/">اطلب خدمة</a>
 </div></header>`;
 
 const footer = () => `<footer class="foot">
   <div class="row">${icon('shield', 18)}<span><b>${esc(M.brand)} مش جهة حكومية.</b> ${esc(M.disclosure)}</span></div>
   <div class="row">${icon('clock', 18)}<span>آخر تحديث للدليل: ${arDate(M.updated)}</span></div>
-  <div class="row">${icon('info', 18)}<span><a href="${SITE}how-we-verify/">إزاي بنتحقق</a> · <a href="${SITE}calc/">حاسبة الرسوم</a> · <a href="${SITE}order/">اطلب خدمة</a></span></div>
+  <div class="row">${icon('info', 18)}<span><a href="${SITE}lil-makatib/">موقع لمكتبك</a> · <a href="${SITE}how-we-verify/">إزاي بنتحقق</a> · <a href="${SITE}calc/">حاسبة الرسوم</a> · <a href="${SITE}order/">اطلب خدمة</a></span></div>
 </footer>`;
 
 const shell = ({ title, desc, body, path, jsonld }) => page({ title, desc, body: XCSS + header() + body + footer(), canonical: SITE + (path || ''), jsonld });
@@ -803,6 +808,13 @@ write('index.html', renderHome());
 for (const p of PROCS) write(`p/${p.id}/index.html`, renderProc(p));
 write('calc/index.html', renderCalc());
 write('how-we-verify/index.html', renderVerify());
+write('lil-makatib/index.html', shell({
+  title: `موقع لمكتبك — ${M.brand}`,
+  desc: 'صفحة باسم مكتب التخليص فيها إجراءاته وأسعاره، وحاسبة رسوم، وقايمة أوراق، وبحث بالعربي، والطلبات بتوصل على واتساب المكتب. الاشتراك شهري وسعره بيتفق عليه في الكلام.',
+  body: pitchBody({ site: SITE, wa: WA, procs: PROCS.length }),
+  path: 'lil-makatib/',
+  jsonld: pitchLd(SITE),
+}));
 write('order/index.html', renderOrder());
 if (M.request && M.request.endpoint) write('thanks/index.html', renderThanks());
 write('404.html', render404());
@@ -815,7 +827,7 @@ writeRaw('p/demo/prices/index.html', redirect(SITE + 'calc/'));
 writeRaw('p/demo/faq/index.html', redirect(SITE + 'how-we-verify/'));
 writeRaw('p/demo/track/index.html', redirect(SITE + 'order/'));
 
-const urls = ['', 'calc/', 'order/', 'how-we-verify/', ...PROCS.map((p) => `p/${p.id}/`)];
+const urls = ['', 'calc/', 'order/', 'how-we-verify/', 'lil-makatib/', ...PROCS.map((p) => `p/${p.id}/`)];
 writeRaw('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${M.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeRaw('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
